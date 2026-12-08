@@ -1,9 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap'); */
 @import "tailwindcss";
 @theme {
     --font-display: 'Playfair Display', Georgia , serif;
-    --color-brand-dark: #2c303e;
     --font-playfair: "Playfair Display" ,serif;
     --font-lato : "Lato" , sans-serif;
+    --font-alex : "Alex Brush" , cursive;
+
+    --color-brand-dark: #2c303e;
 }
 

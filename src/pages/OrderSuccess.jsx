@@ -1,6 +1,6 @@
 import React, { useState,useEffect, } from 'react'
-import { FaCheckCircle ,FaArrowRight} from 'react-icons/fa'
-import { ShoppingBag ,Truck} from 'lucide-react';
+import { FaCheckCircle ,FaArrowRight ,FaHeart} from 'react-icons/fa'
+import { ShoppingBag ,Heart} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {motion} from "framer-motion";
 import { useParams } from 'react-router-dom';
@@ -101,39 +101,76 @@ export default function OrderSuccess() {
           </motion.div>
         </motion.div>
 
-        <div className="mt-10 flex flex-col">
+        <motion.div 
+        initial={{opacity : 0, y : 30 }}
+        animate={{opacity : 1 , y : 0}}
+        transition={{
+          duration : 0.7,
+          delay : 0.5
+        }}
+        className="mt-10 flex flex-col">
           {/* <h1 className='text-xl font-semibold font-playfair'><ShoppingBag size={25}/>Your Order</h1> */}
           <div className="flex items-center gap-1">
             <ShoppingBag size={20} color='#BD5D3C'/>
             <h1 className='text-xl font-semibold font-playfair'>Your Order</h1>
 
           </div>
-          <div className="flex w-full mt-3 gap-6 bg-white border border-[#E9E3DC] p-3 md:px-10 rounded-2xl">
+          <motion.div
+           initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+           transition={{ duration: 0.6, delay: 0.7 }}
+           whileHover={{ y: -3 }}
+           className="flex w-full mt-3 gap-6 bg-white border border-[#E9E3DC] p-3 md:px-10 rounded-2xl">
             <div className="shrink-0">
-              <img className='w-30 h-30 sm:h-30 sm:w-30 xl:h-40 xl:w-40 object-cover rounded-lg ' src={order.items?.[0]?.image} alt="tr"/>
+              <motion.img 
+              initial={{opacity : 0 , scale : 0.85}}
+              animate={{opacity : 1 , scale : 1}}
+              transition={{duration : 0.6 , delay : 0.8}}
+              className='w-30 h-30 sm:h-30 sm:w-30 xl:h-40 xl:w-40 object-cover rounded-lg ' src={order.items?.[0]?.image} alt="tr"/>
             </div>
             <div className="flex  w-full justify-between">
               <div className="">
                 <span className='text-lg font-lato'>{order.items?.[0]?.name}</span>
-                <p className='flex text-[#76665E]'><p>Quantity :</p>{order.items?.[0]?.quantity}</p>
+                <p className='flex text-[#76665E]'>Quantity :{order.items?.[0]?.quantity}</p>
                 <h2 className=' text-md md:text-xl font-semibold font-lato mt-3'>₹{order.grandTotal}</h2>
               </div>
               <div className="hidden sm:flex flex-col pr-20 md:pr-30 items-center">
+                <motion.div
+                animate={{
+                  x:[0 ,25,0]
+                }}
+                transition={{duration : 2 , repeat : Infinity , ease : "easeInOut"}}
+
+                 className="">
+
                 <ExactDeliveryTruck size={100}/>
+                </motion.div>
                 <h2 className='font-display font-semibold -my-2 mb-2 text-xl'>What's next?</h2>
                 <p className='text-[#76665E] font-display'>We'll keep you updated </p>
                 <p className='text-[#76665E]  font-display'>about your order status.</p>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         <div className="flex flex-col sm:flex-row justify-center mt-5 gap-5">
-          <button onClick={()=>navigate("/profile/orders")}
-          className=' flex  items-center  gap-2 text-white bg-[#BD5D3C] font-semibold font-display text-sm px-10 py-2 rounded-2xl justify-center  hover:-translate-y-1 duration-105'>View My Order <FaArrowRight size={15}/></button>
-          <button onClick={()=>navigate("/")}
-          className='text-[#BD5D3C] text-sm font-semibold font-display border border-[#BD5D3C] px-10 py-2 rounded-2xl hover:-translate-y-1 duration-105'>Continue Shopping</button>
+          <motion.button 
+          initial ={{y:4 , scale : 1.02}}
+          animate ={{scale : 0.96}}
+          transition={{type :"spring" , stiffness : 300 , damping : 15}}
+          onClick={()=>navigate("/profile/orders")}
+          className=' flex  items-center  gap-2 text-white bg-[#BD5D3C] font-semibold font-display text-sm px-10 py-2 rounded-2xl justify-center  hover:-translate-y-1 duration-105'>View My Order <FaArrowRight size={15}/></motion.button>
+          <motion.button
+          initial ={{y:4 , scale : 1.02}}
+          animate ={{scale : 0.96}}
+          transition={{type :"spring" , stiffness : 300 , damping : 15}}
+            onClick={()=>navigate("/")}
+          className='text-[#BD5D3C] text-sm font-semibold font-display border border-[#BD5D3C] px-10 py-2 rounded-2xl hover:-translate-y-1 duration-105'>Continue Shopping</motion.button>
         </div>
+      </div>
+
+      <div className="flex items-center justify-center mt-5">
+        <p className=' flex items-center font-alex text-3xl text-[#BD5D3C] gap-2 '>Happy Shopping ღ </p>
       </div>
       
       

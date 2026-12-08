@@ -43,13 +43,20 @@ export default function Profile() {
       
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 md:grid-cols-[260px_minmax(0,1fr)]">
 
-        <ProfileSidebar onLogout={handleLogout} />
+        <div className="hidden md:flex">
+          <ProfileSidebar onLogout={handleLogout} />
 
-        <main className="max-h-[600px] min-h-[600px] min-w-0 rounded-2xl border border-[#e9e3dc] bg-[#FFF9F5] p-5 shadow-sm sm:p-8 overflow-y-auto scrollbar-none">
+          </div>
+        <main className="max-h-[600px] min-h-[600px] min-w-0 rounded-2xl border border-[#e9e3dc] bg-[#FFF9F5] p-5 shadow-sm sm:p-8 overflow-y-auto scrollbar-none mb-5">
           <Outlet />
         </main>
 
+        
+
       </div>
+      <div className="fixed bottom-0 r-0 md:hidden left-0 w-full  overflow-x-auto">
+          <ProfileSidebar/>
+        </div>
     </section>
 
 

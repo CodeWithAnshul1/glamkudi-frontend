@@ -14,6 +14,7 @@ import Address from "../pages/profile/Address";
 import ChangePass from "../pages/profile/ChangePass";
 import Checkout from "../pages/Checkout";
 import OrderSuccess from "../pages/OrderSuccess";
+import LoginRoutes from "./LoginRoutes";
 
 export default function AppRoutes() {
   return (
@@ -27,7 +28,7 @@ export default function AppRoutes() {
             <Route path="/wishlist" element={<Wishlist/>}/>
             <Route path = "/bag" element={<Bag/>}/>
 
-            <Route path="/checkout" element={<Checkout/>}/>
+            <Route path="/checkout" element={<LoginRoutes><Checkout/></LoginRoutes>}/>
             <Route path="/ordersuccess/:id" element={<OrderSuccess/>}/>
 
             <Route path="/profile" element={<Profilelayout/>}>

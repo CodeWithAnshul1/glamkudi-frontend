@@ -10,13 +10,13 @@ import {
 
 const menuItems = [
   {
-    name: "My Profile",
+    name: "Profile",
     path: "/profile",
     icon: FiUser,
     end: true,
   },
   {
-    name: "My Orders",
+    name: "Orders",
     path: "/profile/orders",
     icon: FiShoppingBag,
   },
@@ -26,12 +26,12 @@ const menuItems = [
     icon: FiHeart,
   },
   {
-    name: "Saved Addresses",
+    name: "Addresses",
     path: "/profile/addresses",
     icon: FiMapPin,
   },
   {
-    name: "Change Password",
+    name: " Password",
     path: "/profile/change-password",
     icon: FiLock,
   },
@@ -40,10 +40,10 @@ const menuItems = [
 export default function ProfileSidebar({ onLogout }) {
 
   return (
-    <aside className="h-fit w-full rounded-2xl border border-[#e9e3dc] bg-[#FDF7F0] p-5 shadow-sm md:w-[260px]">
+    <aside className="h-fit w-full md:rounded-2xl border border-[#e9e3dc] bg-[#FDF7F0] md:p-5 shadow-sm md:w-[260px]">
 
       {/* Sidebar Heading */}
-      <div className="mb-6 border-b border-[#e9e3dc] pb-5">
+      <div className=" hidden md:block mb-6 border-b border-[#e9e3dc] pb-5">
         <p className="text-xs font-semibold uppercase tracking-[3px] text-[#bd5d3c]">
           Glamkudi
         </p>
@@ -58,14 +58,14 @@ export default function ProfileSidebar({ onLogout }) {
       </div>
 
       {/* Navigation */}
-      <nav className="grid grid-cols-2 md:flex flex-col md:space-y-3">
+      <nav className="flex  gap-6 md:flex-col md:space-y-3 overflow-x-auto scrollbar-none">
         {menuItems.map(({ name, path, icon: Icon, end }) => (
           <NavLink
             key={path}
             to={path}
             end={end}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-all duration-200 ${
+              `flex  flex-col md:flex-row items-center gap-3 rounded-xl px-4 py-2 text-sm transition-all duration-200 ${
                 isActive
                   ? "bg-[#f7e9df] font-semibold text-[#bd5d3c]"
                   : "text-[#51443d] hover:bg-[#fff8f2] hover:text-[#bd5d3c]"
@@ -73,7 +73,7 @@ export default function ProfileSidebar({ onLogout }) {
             }
           >
             <Icon size={19} />
-            <span>{name}</span>
+            <span className="text-xs md:text-lg">{name}</span>
           </NavLink>
         ))}
 

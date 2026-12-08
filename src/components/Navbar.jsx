@@ -5,9 +5,12 @@ import { useNavigate, useLocation} from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 
-export default function Navbar() {
+export default function Navbar({
+  searchitem
+}) {
   // const [active, setactive] =useState("home");
   const[menuOpen , setmenuOpen] =useState(false);
+  const [search , setsearch]=useState("");
   const{user}=useAuth();
   const navigate=useNavigate();
   const location = useLocation();
@@ -33,10 +36,14 @@ export default function Navbar() {
                 className="ml-4 text-[#8b817b]"/>
 
                 <input type="text"
+                value={search}
+                onChange={(e)=>setsearch(e.target.value)}
                 placeholder="Search dresses , bags , makeup and more"
                 className="flex-1 outline-none ml-2"/>
 
-                <button className="h-[30px] mr-1.5 px-4 xl:px-6 rounded-xl bg-[#2d2927] text-white text-sm font-semibold hover:bg-[#403a37] transition">
+                <button 
+                onClick={()=>searchitem(search)}
+                className="h-[30px] mr-1.5 px-4 xl:px-6 rounded-xl bg-[#2d2927] text-white text-sm font-semibold hover:bg-[#403a37] transition">
                   Search
                 </button>
                 
