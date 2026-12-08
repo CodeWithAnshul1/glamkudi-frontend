@@ -3,4 +3,7 @@
 @theme {
     --font-display: 'Playfair Display', Georgia , serif;
     --color-brand-dark: #2c303e;
+    --font-playfair: "Playfair Display" ,serif;
+    --font-lato : "Lato" , sans-serif;
 }
+

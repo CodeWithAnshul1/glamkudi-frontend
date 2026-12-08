@@ -8,10 +8,12 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import api from "../api/api"
 import SEO from '../components/SEO';
+import { useAuth } from '../context/AuthContext';
 
 
 
 export default function Productdetail() {
+  const user = useAuth();
   const {id}=useParams();
   const[data ,setdata]=useState("");
   const[loading ,setloading]=useState(false);
@@ -20,6 +22,7 @@ export default function Productdetail() {
   const [selectsize ,setselectsize]=useState("");
   useEffect(()=>{
     userdetail();
+    console.log(user.role)
   },[]);  
 
   const userdetail = async()=>{
@@ -36,20 +39,31 @@ export default function Productdetail() {
       setloading(false);
     }
   }
+  const handlebuynow =()=>{
+    navigate("/checkout",{
+      state:{
+        productId : id,
+        selectsize,
+        quantity,
+      }
+    });
+
+  };
 
   return (
     <>
     <SEO
       title={data.title}
       description={`${data.description?.slice(0, 150)} Shop ${data.name} online at Glamkudi. Explore stylish fashion and lifestyle products.`}
-      canonical="https://galmkudi.in/product/:id" 
-      robots="index,follow"     />
+      canonical={`https://galmkudi.in/product/${data._id}`} 
+      robots="index, follow"  
+      image={data.image} />
     <Navbar/>
    <motion.div
-    initial={{y:"100vh", opacity:0}} animate={{y:0,opacity:1}} transition={{ease:"easeInOut" , duration :1}}
+    initial={{y:"500vh", opacity:0}} animate={{y:0,opacity:1}} transition={{ease:"easeInOut" , duration :1}}
     className=' box-border min-h-screen bg-gradient-to-r  from-[#f7e9df] via-[#f8e5d6] to-[#fed7ad] w-full pt-40 pb-20 md:py-30 '>
       <div  className='max-w-[1240px] mx-auto px-4'>
-          <div className='flex items-center text-[#666666] text-xs w-full font-bold ' onClick={()=>navigate(-1)}><FaArrowLeft size={10}/> Back to  the edit</div>
+          <div className='flex items-center text-[#666666] text-xs w-full font-bold cursor-pointer' onClick={()=>navigate(-1)}><FaArrowLeft size={10}/> Back to  the edit</div>
 
           <div className='flex flex-col md:flex-row  w-full mt-5  gap-10'>
             <div className=' w-full rounded-lg overflow-hidden'>
@@ -97,7 +111,8 @@ export default function Productdetail() {
 
                 <div className='flex items-center justify-center text-2xl border-1 border-neutral-100 px-3 py-1 xl:py-3 bg-white rounded-lg cursor-pointer'><AiOutlineHeart/></div>
               </div>
-              <div className='flex w-full items-center justify-center mt-4 border-1 border-[#c8542e] py-2 hover:bg-white rounded-lg text-[#c8542e] font-semibold cursor-pointer'>Buy now</div>
+              <button className='flex w-full items-center justify-center mt-4 border-1 border-[#c8542e] py-2 hover:bg-white rounded-lg text-[#c8542e] font-semibold cursor-pointer'
+                onClick={handlebuynow}>buy now</button>
 
             </div>
           </div>

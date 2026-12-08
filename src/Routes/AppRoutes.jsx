@@ -12,6 +12,8 @@ import Wishlist from "../pages/Wishlist";
 import Bag from "../pages/Bag";
 import Address from "../pages/profile/Address";
 import ChangePass from "../pages/profile/ChangePass";
+import Checkout from "../pages/Checkout";
+import OrderSuccess from "../pages/OrderSuccess";
 
 export default function AppRoutes() {
   return (
@@ -25,6 +27,9 @@ export default function AppRoutes() {
             <Route path="/wishlist" element={<Wishlist/>}/>
             <Route path = "/bag" element={<Bag/>}/>
 
+            <Route path="/checkout" element={<Checkout/>}/>
+            <Route path="/ordersuccess/:id" element={<OrderSuccess/>}/>
+
             <Route path="/profile" element={<Profilelayout/>}>
               <Route index element={<Profiledetail/>}/>
               <Route path="orders" element={<Orders/>}/>
@@ -32,10 +37,15 @@ export default function AppRoutes() {
               <Route path="change-password" element={<ChangePass/>}/> 
             </Route>
 
-            <Route element={<AdminRoutes/>}>
+            {/* <Route element={<AdminRoutes/>}>
                <Route path="/admin/add-product" element={<AdminAddProduct/>}/>
             </Route>
-           
+            */}
+            <Route element={<AdminRoutes />}>
+              <Route path="/admin/add-product" element={<AdminAddProduct/>}/>
+            </Route>
+            
+            {/* <Route path="/admin/add-product" element={<AdminRoutes><AdminAddProduct/></AdminRoutes>}/> */}
 
         </Routes>
     </BrowserRouter>

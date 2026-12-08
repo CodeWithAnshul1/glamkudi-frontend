@@ -1,15 +1,17 @@
 import { FiHome, FiHeart, FiShoppingBag, FiUser, FiSearch, FiMenu, FiX  ,FiGrid } from "react-icons/fi";
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState , } from "react";
+import { useNavigate, useLocation} from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 
 export default function Navbar() {
-  const [active, setactive] =useState("home");
+  // const [active, setactive] =useState("home");
   const[menuOpen , setmenuOpen] =useState(false);
   const{user}=useAuth();
   const navigate=useNavigate();
+  const location = useLocation();
+  const active = location.pathname;
   return (
     <nav className='w-full bg-[#fffdf9] border-b border-[#e9e3dc] fixed top-0 z-500'>
             {/*desktop navbar */}
@@ -44,38 +46,38 @@ export default function Navbar() {
                 <Navitem
                 icon={<FiHome size={20}/>}
                 label="home"
-                active={active ==="home"}
-                onClick={()=>{setactive("home");
+                active={active ==="/"}
+                onClick={()=>{
                   navigate("/");
                 }}
                 />
 
                 <Navitem icon={<FiHeart size={20} />} 
                 label="Wishlist" 
-                active={active ==="wishlist"}
-                onClick={()=>{setactive("wishlist");
+                active={active ==="/wishlist"}
+                onClick={()=>{
                   navigate("/wishlist")
                 }}/> 
                 
                 <Navitem icon={<FiShoppingBag size={20} />} 
                 label="Bag" 
-                active={active ==="bag"}
-                onClick={()=>{setactive("bag");
+                active={active ==="/bag"}
+                onClick={()=>{
                   navigate("/bag")
                 }}/> 
                 
                 <Navitem icon={<FiUser size={20} />} 
                 label="Profile" 
-                active={active ==="profile"}
-                onClick={()=>{setactive("profile");
+                active={active.startsWith("/profile")}
+                onClick={()=>{
                   navigate("/profile");
                 }}
                 />
 
                 {user?.role==="admin" &&(<Navitem icon={<FiGrid size ={20} />} 
                 label ="admin"
-                active ={active === "admin"}
-                onClick={()=> {setactive("admin");
+                active ={active.startsWith("/admin")}
+                onClick={()=> {
                   navigate("/admin/add-product");
                 }}/>)}
 

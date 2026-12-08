@@ -17,7 +17,7 @@ export default function Footer() {
         <span className='text-xs text-[#b8aaa2] leading-[1.25] tracking-wider'>Thoughtfull  fashion for every verson of you.</span>
         <div className="flex items center gap-6 mt-3">
           <a  href="#" className="hover:text-blue-700 "><FaFacebook size={20}/></a>
-          <a  href="#" className="hover:text-[#E1306c]"><FaInstagram size={20}/></a>
+          <a  href="https://www.instagram.com/_shanu1802?knvt=MWVmNnZlZ28wOXd2Mw==." className="hover:text-[#E1306c]"><FaInstagram size={20}/></a>
         </div>
         
       </div>
@@ -42,7 +42,7 @@ export default function Footer() {
     </div>
     <div className="flex items center py-4 justify-between px-2 xl:px-0">
       <span className="text-[#b8aaa2] text-xs">@ 2026 ekta. Made with care</span>
-      <span className="text-[#b8aaa2] text-xs  flex  items-center "><p className="pr-2 cursor-pointer"><FaEnvelope size={15}/></p> anshulmogha50@gmail.com</span>
+      <span className="text-[#b8aaa2] text-xs  flex  items-center "><p className="pr-2 cursor-pointer"><FaEnvelope size={15}/></p>glamkudi18@gmail.com</span>
       
     </div>
     </div>

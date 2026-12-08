@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import api from "../api/api";
+import SEO from "../components/SEO";
 
 export default function AdminAddProduct() {
   const [title, settitle] = useState("");
@@ -10,6 +11,7 @@ export default function AdminAddProduct() {
   const [loading , setloading]=useState(false);
   const [message ,setmessage]=useState("");
   const [msgtype , setmsgtype]=useState("");
+  
 
   const handlesubmit = async (e) => {
     e.preventDefault();
@@ -53,6 +55,12 @@ export default function AdminAddProduct() {
   };
 
   return (
+    <>
+    <SEO title="Admin Dashbord"
+          description="Manage glamkudi products, orders, custumers, and store operations."
+          canonical="https://glamkudi.in/admin"
+          robots="noindex, nofollow"/>
+
     <div className="flex items-center justify-center bg-gradient-to-r from-[#f7e9df] via-[#f8e5d6] to-[#fed7ad] w-full min-h-screen">
 
       <form
@@ -104,7 +112,7 @@ export default function AdminAddProduct() {
         />
         <div className="h-5 my-1  flex items-center ">
           {message && (
-            <p className={`textl-sm font-semibold ${msgtype === "success" ? "text-green-600" : "text-red-500"}`}>{message}</p>
+            <p className={`textl-sm font-semibold ${msgtype === "success" ? "text-[#15803D]" : "text-red-500"}`}>{message}</p>
           )}
 
         </div>
@@ -119,5 +127,6 @@ export default function AdminAddProduct() {
 
       </form>
     </div>
+    </>
   );
 }

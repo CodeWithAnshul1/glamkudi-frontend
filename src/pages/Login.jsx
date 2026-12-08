@@ -16,7 +16,7 @@ import SEO from "../components/SEO";
 
 export default function Login() {
   const navigate = useNavigate();
-  const {user} =useAuth();
+  const {user ,checkAuth} =useAuth();
   if(user)  navigate("/")
 
   const [showPassword, setShowPassword] = useState(false);
@@ -33,7 +33,7 @@ export default function Login() {
     setTimeout(()=>{
       setmessage("");
       setgood(false);
-      if(isSuccess) navigate("/");
+      if(isSuccess ) navigate("/");
       // setgood(false)
 
     },2000)
@@ -52,6 +52,7 @@ export default function Login() {
       // setgood(true);
       // setmessage(data.message);
       showmessage(data.message,true);
+      await checkAuth();
       
     }catch(err){
       // console.log(err.response?.message||err);

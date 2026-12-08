@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function AdminRoutes({ children }) {
@@ -11,8 +11,9 @@ export default function AdminRoutes({ children }) {
   }
 
   if (!user || user.role !== "admin") {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/" />;
   }
 
-  return children;
+  // return children;
+  return <Outlet/>
 }
