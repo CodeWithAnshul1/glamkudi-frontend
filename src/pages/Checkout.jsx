@@ -9,6 +9,8 @@ import { useAuth } from '../context/AuthContext';
 import api from '../api/api';
 import Ordersummery from '../components/checkout/Ordersummery';
 import PlaceOrderBar from '../components/checkout/PlaceOrderBar';
+import { detailVariant } from '../components/Animation';
+import {motion} from "framer-motion"
 
 export default function Checkout() {
     const {state} =useLocation();
@@ -22,6 +24,7 @@ export default function Checkout() {
     const [newadd,Setnewadd]=useState("");
     const [product ,Setproduct]=useState("");
     const [paymentmethod ,Setpaymentmethod]=useState("COD");
+    const [loading , setloading]=useState(false);
     
 
     useEffect(()=>{
@@ -41,11 +44,17 @@ export default function Checkout() {
     // console.log(productId,selectsize,quantity);
 
     const productinfo=async()=>{
-       try {  const {data} =await api.get(`/products/detail/${productId}`);
+
+       try {  
+        setloading(true);
+        const {data} =await api.get(`/products/detail/${productId}`);
         Setproduct(data.product);
         // console.log(product)
         }catch(err){
             console.log(err);
+        }
+        finally{
+            setloading(false);
         }
     };
     
@@ -131,7 +140,10 @@ export default function Checkout() {
                             <p className='text-[#493832] text-xs font-semibold pl-7'>Complete your order with ease</p>
                     </div>
 
-                    <div className='w-full mt-4 border border-neutral-200 p-4 bg-[#FFFFFF] rounded-md'>
+                    <div
+                    
+
+                     className='w-full mt-4 border border-neutral-200 p-4 bg-[#FFFFFF] rounded-md'>
                         <span className='flex items-center gap-1 mb-4 '><FaLocationDot color='#BD5D3C'/><p className='text-md'>Delevery 
                         Address</p></span>
                         <Saveddeleveryadd
@@ -151,7 +163,9 @@ export default function Checkout() {
                 </div>
 
                 <div className='w-full  mt-3 md:mt-15  mb-5 md:p-4 bg-[#FFFFFF] border border-neutral-200 rounded-md md:w-[35%] h-fit'>
-                    <Ordersummery product={product}
+                    <Ordersummery 
+                    odrloading={loading}
+                    product={product}
                     quantity={quantity}
                     selectsize={selectsize}
                     Placeorder={placeorder}
@@ -181,6 +195,7 @@ export default function Checkout() {
 
         <div className="md:hidden fixed bottom-0 r-0 z-50 w-full ">
                     <PlaceOrderBar
+                    odrloading={loading}
                     grandtotal={product.price}
                     placeorder={placeorder}/>
                    

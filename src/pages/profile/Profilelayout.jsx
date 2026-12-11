@@ -47,7 +47,7 @@ export default function Profile() {
           <ProfileSidebar onLogout={handleLogout} />
 
           </div>
-        <main className="max-h-[600px] min-h-[600px] min-w-0 rounded-2xl border border-[#e9e3dc] bg-[#FFF9F5] p-5 shadow-sm sm:p-8 overflow-y-auto scrollbar-none mb-5">
+        <main className="max-h-[600px] min-h-[600px] min-w-0 rounded-2xl border border-[#e9e3dc] bg-[#FFF9F5] p-5 shadow-sm sm:p-8 overflow-y-auto scrollbar-none mb-2">
           <Outlet />
         </main>
 
@@ -55,7 +55,7 @@ export default function Profile() {
 
       </div>
       <div className="fixed bottom-0 r-0 md:hidden left-0 w-full  overflow-x-auto">
-          <ProfileSidebar/>
+          <ProfileSidebar onLogout={handleLogout}/>
         </div>
     </section>
 

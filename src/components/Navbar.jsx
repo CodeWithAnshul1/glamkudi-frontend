@@ -6,11 +6,14 @@ import { useAuth } from "../context/AuthContext";
 
 
 export default function Navbar({
+  search ,
+  setsearch,
   searchitem
+
 }) {
   // const [active, setactive] =useState("home");
   const[menuOpen , setmenuOpen] =useState(false);
-  const [search , setsearch]=useState("");
+  // const [search , setsearch]=useState("");
   const{user}=useAuth();
   const navigate=useNavigate();
   const location = useLocation();
@@ -42,7 +45,7 @@ export default function Navbar({
                 className="flex-1 outline-none ml-2"/>
 
                 <button 
-                onClick={()=>searchitem(search)}
+                onClick={searchitem}
                 className="h-[30px] mr-1.5 px-4 xl:px-6 rounded-xl bg-[#2d2927] text-white text-sm font-semibold hover:bg-[#403a37] transition">
                   Search
                 </button>
@@ -116,8 +119,13 @@ export default function Navbar({
               <div className="px-5 pb-2"> 
                 <div className="flex items-center h-[48px] border border-[#ded6cf] rounded-xl bg-white overflow-hidden"> 
                     <FiSearch size={20} className="ml-4 text-[#8b817b]" /> 
-                    <input type="text" placeholder="Search products" className="flex-1 h-full px-4 outline-none text-sm" /> 
-                    <button className="h-[40px] w-[40px] mr-1 rounded-xl bg-[#2d2927] flex items-center justify-center text-white"> 
+                    <input type="text"
+                     value={search}
+                     onChange={(e)=>setsearch(e.target.value)} 
+                     placeholder="Search products" className="flex-1 h-full px-4 outline-none text-sm" /> 
+                    <button 
+                     onClick={searchitem}
+                    className="h-[40px] w-[40px] mr-1 rounded-xl bg-[#2d2927] flex items-center justify-center text-white"> 
                      <FiSearch size={20} /> 
                     </button> 
                 </div> 

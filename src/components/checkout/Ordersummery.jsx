@@ -3,8 +3,10 @@ import { useState, useEffect } from 'react';
 import { FaShoppingCart ,FaLock } from 'react-icons/fa';
 import { FiChevronDown } from 'react-icons/fi';
 import api from '../../api/api';
+import PageLoader from '../PageLoader';
 
 export default function Ordersummery({
+  odrloading,
   product,
   quantity,
   selectsize,
@@ -33,7 +35,7 @@ export default function Ordersummery({
   // }, [productId]);
 
   return (
-    <div className="bg-white rounded-lg border border-[#E9E3DC] p-4">
+    <div className="bg-white rounded-lg border border-[#E9E3DC] p-4 md:min-h-[400px]">
 
       {/* Mobile Header */}
       <button
@@ -65,7 +67,10 @@ export default function Ordersummery({
       </div>
 
       {/* Order Summary Content */}
-      <div
+      {odrloading ?(
+        <PageLoader height="350px"/>
+      ):(
+        <div
         className={`${
           isOpen ? "block mt-4" : "hidden"
         } md:block md:mt-0`}
@@ -125,6 +130,8 @@ export default function Ordersummery({
           </>
         )}
       </div>
+      )}
+      
     </div>
   );
 }

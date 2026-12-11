@@ -73,7 +73,7 @@ export default function ProfileSidebar({ onLogout }) {
             }
           >
             <Icon size={19} />
-            <span className="text-xs md:text-lg">{name}</span>
+            <span className="text-xs md:text-md">{name}</span>
           </NavLink>
         ))}
 
@@ -81,7 +81,7 @@ export default function ProfileSidebar({ onLogout }) {
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm text-red-600 transition hover:bg-red-50"
+          className="flex w-full items-center gap-3 md:gap-0 rounded-xl px-4 py-3 text-sm text-red-600 transition hover:bg-red-50"
         >
           <FiLogOut size={19} />
           <span>Logout</span>

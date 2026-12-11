@@ -11,9 +11,26 @@ import SEO from '../components/SEO';
 
 
 export default function Home() {
+  const {user}=useAuth();
   const [data ,setdata]=useState([]);
   const [count ,setcount]=useState("");
-  const {user}=useAuth();
+  const [search , setsearch]=useState("");
+  const [loading , setloading]=useState(false);
+
+  useEffect(()=>{
+
+    if(!search.trim()) return ;
+    
+  const timer = setTimeout(()=>{
+    searchitem();
+  },2000);
+  return ()=> {
+
+    clearTimeout(timer);
+  }
+
+  },[search]);
+
  useEffect(()=>{
   fetchuser()
  },[]);
@@ -33,7 +50,8 @@ export default function Home() {
 //   }
 const fetchuser = async () => {
   try {
-    console.log(user);
+    setloading(true);
+    // console.log(user);
     const res = await api.get("/products/product-fetch");
 
     console.log("FULL API RESPONSE:", res.data);
@@ -42,9 +60,12 @@ const fetchuser = async () => {
     setcount(res.data.count ?? 0);
   } catch (err) {
     console.log("API ERROR:", err.response?.data || err.message);
+  }finally{
+    setloading(false);
   }
+
 };
-  const searchitem = async(search) =>{
+  const searchitem = async() =>{
 
     try{
       // console.log(search);
@@ -73,12 +94,19 @@ const fetchuser = async () => {
     <div>
         <>
 
-        <Navbar searchitem={searchitem}/>
+        <Navbar search={search}
+        setsearch={setsearch}
+        searchitem={searchitem}/>
         <Hero/>
         <div className='w-full py-8 bg-[rgb(252,244,237)]  font-DM Sans, Arial, sans-serif'>
           <div className=' flex gap-3  max-w-[1240px] mx-auto px-2 xl:px-0 '>
-            {/* <div className='hidden xl:block'></div> */}
-            <div className=' w-full grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 transition transform-300 hover:translate-y-'>
+            {
+             loading ?(
+              <div className="min-h-[400px] w-full flex items-center justify-center">
+                <div className="h-12 w-12 border-4 border-[#E9E3DC] border-t-[#BD5D3C] rounded-full animate-spin"></div>
+              </div>
+             ):(
+              <div className=' w-full grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5 transition transform-300 hover:translate-y-'>
                 {data?.map((item)=>(
                   
                          <ProductCard
@@ -89,6 +117,11 @@ const fetchuser = async () => {
                    
                 ))}
             </div>
+             )
+
+            }
+            {/* <div className='hidden xl:block'></div> */}
+            
           </div>
         </div>
         <Footer/>

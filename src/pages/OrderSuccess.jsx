@@ -1,16 +1,18 @@
 import React, { useState,useEffect, } from 'react'
 import { FaCheckCircle ,FaArrowRight ,FaHeart} from 'react-icons/fa'
-import { ShoppingBag ,Heart} from 'lucide-react';
+import { ShoppingBag ,Heart , CircleX} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {motion} from "framer-motion";
 import { useParams } from 'react-router-dom';
 import { containerVariant,childrenVariant } from '../Animation/orderSuccessVariants';
 import api from '../api/api';
 import { ExactDeliveryTruck } from '../components/Icons';
+import PageLoader from '../components/PageLoader';
+import { buttonVariant } from '../components/Animation';
 
 export default function OrderSuccess() {
   const {id}= useParams();
-  const [loading , Setloading]=useState(false);
+  const [loading , Setloading]=useState(true);
   const [order , setorder]=useState([]);
   const navigate = useNavigate();
 
@@ -27,15 +29,29 @@ export default function OrderSuccess() {
       console.log(data);
       setorder(data.order);
     }catch(err){
-      console.log(data.response?.message ||err);
+      console.log(err.response?.data?.message ||err);
+      setorder(null);
     }finally{
       Setloading(false);
     }
   };
   return (
     <div className='w-full h-screen bg-[#fffdf9] px-3 md:px-5'>
+
+      {loading  ?(
+        <PageLoader />
+      ):(
+        
+         
+            order ?(
+              <>
+              
+          
       <div className="max-w-[1240px] mx-auto">
+
+         
         <div className="flex flex-col items-center">
+        
           <motion.div 
           initial={{scale : 0}}
           animate={{scale : 1}}
@@ -173,7 +189,64 @@ export default function OrderSuccess() {
         <p className=' flex items-center font-alex text-3xl text-[#BD5D3C] gap-2 '>Happy Shopping ღ </p>
       </div>
       
-      
+    </>     ):(
+      <div className="max-w-[1240px] mx-auto">
+        <div className="flex flex-col items-center justify-center">
+            <motion.div 
+          initial={{scale : 0}}
+          animate={{scale : 1}}
+          transition={{duration : 0.6,
+            type :"spring",
+            stiffness : 200
+          }}
+          className="mt-10"><CircleX size={70} color='#BD5D3C'/></motion.div>
+          <motion.h1 
+          initial={{opacity:0, y : 30}}
+          animate={{opacity : 1 , y : 0}}
+          transition={{duration : 0.8}}
+          className=" text-[#302723] font-display  text-3xl md:text-4xl font-semibold ">Order Failed </motion.h1>
+          <motion.p 
+          initial={{opacity : 0 , y : 15 }}
+          animate ={{opacity : 1 , y : 0}}
+          transition ={{
+            duration : 0.7,
+            delay : 0.3
+          }}
+           className='text-[#76665E] text-lg font-lato  mt-1 sm:mt-3'>We are sorry ! We couldn't retrieve your  order details.</motion.p>
+          <motion.p 
+          initial={{opacity : 0 , y : 15 }}
+          animate ={{opacity : 1 , y : 0}}
+          transition ={{
+            duration : 0.7,
+            delay : 0.3
+          }}
+           className='text-[#76665E] text-lg font-lato  mt-1 sm:mt-3'>This may be due to a technical issue on our side . We sincerely apologize for the inconvenience.</motion.p>
+
+          <motion.p 
+          initial={{opacity : 0 , y : 15 }}
+          animate ={{opacity : 1 , y : 0}}
+          transition ={{
+            duration : 0.7,
+            delay : 0.3
+          }}
+           className='text-brand-dark text-lg font-lato font-semibold mt-1 sm:mt-3'>Please try again. We're here to help !</motion.p>
+
+           <motion.button
+           variants={buttonVariant}
+            initial="hidden"
+            animate="visible"
+            className='bg-[#BD5D3C] px-5 py-2 rounded-2xl mt-3 text-white'
+            onClick={()=>navigate("/")}
+           >
+            Continue Shopping
+           </motion.button>
+
+           
+
+        </div>
+      </div>
+    )
+                 )}
     </div>
   )
 }

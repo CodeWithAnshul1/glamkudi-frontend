@@ -15,10 +15,12 @@ import ChangePass from "../pages/profile/ChangePass";
 import Checkout from "../pages/Checkout";
 import OrderSuccess from "../pages/OrderSuccess";
 import LoginRoutes from "./LoginRoutes";
+import ScroolTop from "../components/ScroolTop";
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
+    <ScroolTop/>
         <Routes>
             <Route path="/" element={<Home/>}/>
             
@@ -30,7 +32,7 @@ export default function AppRoutes() {
 
             <Route path="/checkout" element={<LoginRoutes><Checkout/></LoginRoutes>}/>
             <Route path="/ordersuccess/:id" element={<OrderSuccess/>}/>
-
+              
             <Route path="/profile" element={<Profilelayout/>}>
               <Route index element={<Profiledetail/>}/>
               <Route path="orders" element={<Orders/>}/>
