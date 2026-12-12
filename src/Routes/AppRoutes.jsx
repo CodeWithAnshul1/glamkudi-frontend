@@ -31,9 +31,9 @@ export default function AppRoutes() {
             <Route path = "/bag" element={<Bag/>}/>
 
             <Route path="/checkout" element={<LoginRoutes><Checkout/></LoginRoutes>}/>
-            <Route path="/ordersuccess/:id" element={<OrderSuccess/>}/>
+            <Route path="/ordersuccess/:id" element={<LoginRoutes><OrderSuccess/> </LoginRoutes>}/>
               
-            <Route path="/profile" element={<Profilelayout/>}>
+            <Route path="/profile" element={<LoginRoutes><Profilelayout/></LoginRoutes>}>
               <Route index element={<Profiledetail/>}/>
               <Route path="orders" element={<Orders/>}/>
               <Route path="addresses" element={<Address/>}/> 
