@@ -16,6 +16,8 @@ export default function Home() {
   const [count ,setcount]=useState("");
   const [search , setsearch]=useState("");
   const [loading , setloading]=useState(false);
+  const [wishlistid , setwishlistid]=useState([]);
+  const [msg ,setmsgs]=useState("");
 
   useEffect(()=>{
 
@@ -34,6 +36,10 @@ export default function Home() {
  useEffect(()=>{
   fetchuser()
  },[]);
+
+ useEffect(()=>{
+  if(user) getwishlist();
+},[user ]);
 
 //  const fetchuser =async ()=>{
 //   try{
@@ -65,6 +71,19 @@ const fetchuser = async () => {
   }
 
 };
+
+const getwishlist = async() =>{
+  try{
+    const {data } = await api.get("/wishlist/getwishlist");
+
+    setwishlistid(data.wishlist.map( id => id.toString()));
+    console.log(data.wishlist);
+  }catch(err){
+    console.log(err.response?.data?.message ||err );
+
+  }
+};
+
   const searchitem = async() =>{
 
     try{
@@ -83,6 +102,27 @@ const fetchuser = async () => {
 
   }
   }
+
+  const wishlist = async(productId)=>{
+    try {
+      const {data} = await api.post(`/wishlist/togle/${productId}`);
+      console.log(data.message);
+      setmsgs(data.message)
+      if(data.action === "added") {
+        setwishlistid(prev=> prev.includes(productId)? prev :[...prev,productId]);
+      }else{
+        setwishlistid(prev => prev.filter(item => item !== productId));
+      }
+
+      setTimeout(() => {
+      setmsgs("");
+    }, 2000);
+    }
+    catch(err){
+      console.log(err.response?.data?.message || err);
+    }
+  
+  };
  
 
   return (
@@ -99,7 +139,7 @@ const fetchuser = async () => {
         searchitem={searchitem}/>
         <Hero/>
         <div className='w-full py-8 bg-[rgb(252,244,237)]  font-DM Sans, Arial, sans-serif'>
-          <div className=' flex gap-3  max-w-[1240px] mx-auto px-2 xl:px-0 '>
+          <div className=' flex gap-3  max-w-[1240px] mx-auto px-2 xl:px-0  '>
             {
              loading ?(
               <div className="min-h-[400px] w-full flex items-center justify-center">
@@ -112,6 +152,8 @@ const fetchuser = async () => {
                          <ProductCard
                     key={item._id}
                     data={item}
+                    wishlist={wishlist}
+                    iswishlisted ={wishlistid.includes(item._id.toString())}
                     />
 
                    
@@ -121,6 +163,11 @@ const fetchuser = async () => {
 
             }
             {/* <div className='hidden xl:block'></div> */}
+            {msg&&(
+              <div className="fixed bottom-5 right-0 rounded-lg bg-[#F7E9DF] text-[#8F4934] flex justify-center items-center py-2 z-[500] shadow-lg w-full">
+                {msg}
+              </div>
+            )}
             
           </div>
         </div>

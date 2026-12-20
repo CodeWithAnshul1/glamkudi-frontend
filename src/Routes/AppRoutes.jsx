@@ -38,6 +38,7 @@ export default function AppRoutes() {
               <Route path="orders" element={<Orders/>}/>
               <Route path="addresses" element={<Address/>}/> 
               <Route path="change-password" element={<ChangePass/>}/> 
+              {/* <Route path="wishlist"element={<Wishlist/>}/> */}
             </Route>
 
             {/* <Route element={<AdminRoutes/>}>

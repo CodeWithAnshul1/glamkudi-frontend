@@ -21,11 +21,6 @@ const menuItems = [
     icon: FiShoppingBag,
   },
   {
-    name: "Wishlist",
-    path: "/profile/wishlist",
-    icon: FiHeart,
-  },
-  {
     name: "Addresses",
     path: "/profile/addresses",
     icon: FiMapPin,
